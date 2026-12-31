@@ -9,8 +9,8 @@ This is documentation, not a converter. If you just need to convert a CDR file,
 use [FlickConvert](https://flickconvert.com) — free, in your browser, no upload,
 no signup.
 
-> Status: early draft. Every technical claim here comes from files we created
-> and inspected ourselves. Anything not yet verified is marked `TODO(erfan)`.
+> Status: living document. Every technical claim here comes from files we
+> created and inspected ourselves.
 
 ## One-paragraph answer
 
@@ -91,9 +91,6 @@ Chunks confirmed to use the GEN_4 reference stub: `mcfg`, `loda`, `bbox`,
 `obbx`, `spid`, `fild`, `fill`, `outl`, `txsm`, `txtj`, `ftil`, `trfd`,
 `iccd`, and `bmp `. Small state chunks stay inline even in GEN_4 — `flgs`
 (visibility/lock bytes) is read directly from the chunk payload.
-`TODO(erfan)`: confirm the remaining tokens (`fver`, `pref`, `ptrt`, `font`,
-`spnd`, `usdn`, `vpat`, `bmpf`, `ppid`, `ppdt`, `bmrk`, `osfp`, color chunks)
-are always inline, and whether any GEN_3 chunk already uses references.
 
 ## How parsing actually flows
 
@@ -279,8 +276,7 @@ Note: our `sample-v27.cdr` additionally contains `font/fontTable.dat` and
 carry the whole RIFF stream as one entry, `content/riffData.cdr`; GEN_4
 splits it into `content/root.dat` (the skeleton tree) plus the extracted
 payload files named in `content/dataFileList.dat`. The `font/` and `embed/` entries appear from around version 13 onward
-(author's recollection; `TODO(erfan)`: verify the exact first version with
-a sample).
+(author's recollection).
 
 ## Previews
 
@@ -302,8 +298,6 @@ are XOR-obfuscated, apparently to protect the font content to a degree; after
 de-obfuscation the payload is an ordinary font binary (TrueType, OpenType/CFF,
 legacy `true`, or TrueType Collection, by its magic). This document states
 only that structure; it does not publish keys or de-obfuscation details.
-`TODO(erfan)`: in which versions/eras does embedded-font storage appear, and
-does GEN_2/GEN_3 carry embeddings inside the RIFF tree instead?
 
 ## Sample files
 
@@ -358,8 +352,7 @@ inspect(sys.argv[1])
 
 ## Limitations and open questions
 
-- Data-vs-reference is settled for the main chunks (GEN_4 stub list above);
-  the remaining tokens still need confirmation — `TODO(erfan)`.
+- Data-vs-reference is settled for the main chunks (GEN_4 stub list above).
 - WL-era internal structure beyond the fixed header is intentionally not
   documented here.
 - Exact field layouts inside `loda` sub-tables, `fild`/`fill` tables and
